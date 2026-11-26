@@ -988,7 +988,7 @@ if __name__ == "__main__":
     )
     (project_dir / "requirements.txt").write_text(
         "aiogram==3.15.0\naiosqlite==0.20.0\n"
-        + ("fastapi==0.115.5\nuvicorn==0.32.1\naiohttp==3.11.7\n" if has_web else ""),
+        + ("fastapi==0.115.5\nuvicorn==0.32.1\naiohttp>=3.9.0,<3.11\n" if has_web else ""),
         encoding="utf-8",
     )
     (project_dir / "start.sh").write_text(
