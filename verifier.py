@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import aiohttp
 from telethon import TelegramClient
+from telethon.sessions import StringSession
 from telethon.tl.functions.users import GetFullUserRequest
 
 import config
@@ -148,7 +149,14 @@ async def verify_clone_parity(target_input: str, clone_username: str, project_di
 
     try:
         async with scanner.TELETHON_LOCK:
-            client = TelegramClient(config.TELETHON_SESSION, config.TELETHON_API_ID, config.TELETHON_API_HASH)
+            sess = (
+                StringSession(config.TELETHON_STRING_SESSION)
+                if getattr(config, "TELETHON_STRING_SESSION", "")
+                else config.TELETHON_SESSION
+            )
+            if isinstance(sess, str):
+                Path(sess).parent.mkdir(parents=True, exist_ok=True)
+            client = TelegramClient(sess, config.TELETHON_API_ID, config.TELETHON_API_HASH)
             await client.connect()
             try:
                 if not await client.is_user_authorized():

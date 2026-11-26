@@ -34,7 +34,7 @@ def _get_env(key: str, default: str = "") -> str:
 
 BOT_TOKEN: str = _get_env("BOT_TOKEN", "YOUR_BOT_TOKEN_HERE").strip()
 DB_PATH: str = _get_env("DB_PATH", str(BASE_DIR / "cloner.db")).strip()
-CLONES_DIR: Path = Path(_get_env("CLONES_DIR", str(BASE_DIR.parent / "cloned_bots"))).resolve()
+CLONES_DIR: Path = Path(_get_env("CLONES_DIR", str(BASE_DIR / "cloned_bots"))).resolve()
 CLONES_DIR.mkdir(parents=True, exist_ok=True)
 
 _raw_admins = _get_env("ADMIN_IDS", "8191930658,8893717129")
@@ -43,8 +43,9 @@ ADMIN_IDS: list[int] = [int(x.strip()) for x in _raw_admins.split(",") if x.stri
 # Telethon credentials (stored only on server, never exported into clones)
 TELETHON_API_ID: int = int(_get_env("TELETHON_API_ID", "38883376"))
 TELETHON_API_HASH: str = _get_env("TELETHON_API_HASH", "67909afdf0fe6c23e6af29985f645297").strip()
+TELETHON_STRING_SESSION: str = _get_env("TELETHON_STRING_SESSION", "").strip()
 TELETHON_SESSION: str = _get_env(
-    "TELETHON_SESSION", str(BASE_DIR.parent / "accounts_sessions" / "acc_998902209650")
+    "TELETHON_SESSION", str(BASE_DIR / "sessions" / "telethon_session")
 ).strip()
 
 BASE_WEB_PORT: int = int(_get_env("BASE_WEB_PORT", "8810"))

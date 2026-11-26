@@ -522,8 +522,9 @@ async def main() -> None:
     # Render va 24/7 Hosting uchun Health-Check Serveri
     try:
         from web_server import start_health_server_in_background
-        h_port = int(os.environ.get("PORT", getattr(config, "WEB_PORT", 10000) or 10000))
-        start_health_server_in_background(port=h_port)
+        h_port = int(os.environ.get("PORT", getattr(config, "WEB_PORT", 0) or 0))
+        if h_port:
+            start_health_server_in_background(port=h_port)
     except Exception:
         pass
 
@@ -965,8 +966,11 @@ class HealthHandler(BaseHTTPRequestHandler):
 
 
 def run_server(port: int = 10000):
-    server = HTTPServer(("0.0.0.0", port), HealthHandler)
-    server.serve_forever()
+    try:
+        server = HTTPServer(("0.0.0.0", port), HealthHandler)
+        server.serve_forever()
+    except Exception:
+        pass
 
 
 def start_health_server_in_background(port: int = 10000):
